@@ -113,7 +113,7 @@ $$\text{MAE} = \frac{1}{n}\sum_{i=1}^{n}|y_i - \hat{y}_i|$$
 #### Advantages:
 - **Intuitive interpretation**: Directly represents the average error magnitude
 - **Robust to outliers**: Doesn't amplify the effect of outliers
-- **Unit preservation**: Maintains the original unit dimension
+- **Unit preservation**: Reported in the same units as the target
 - **Straightforward**: Directly reflects the average deviation
 
 #### Limitations:
@@ -149,7 +149,7 @@ $$\text{RMSE} = \sqrt{\frac{1}{n}\sum_{i=1}^{n}(y_i - \hat{y}_i)^2}$$
 #### Limitations:
 - **Outlier sensitivity**: Heavily influenced by outliers
 - **Interpretation difficulty**: MSE is not in original units (RMSE solves this)
-- **Unit variance**: Cannot directly compare across different datasets
+- **Squared units**: Not directly comparable across different datasets
 
 <Callout type="info">
 If MAE is a ruler, then MSE is a magnifying glass that emphasizes larger errors. RMSE converts that magnified view back to the original scale.

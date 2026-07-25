@@ -13,7 +13,7 @@ papers:
   - status: Published
     tone: pink
     title: EDA-augmented CCT-LSTM for stress-task classification
-    dek: "The first public station of this line — contact signals join the video."
+    dek: "The first public stop on this line — contact signals join the video."
     venue: KICS · short paper
     anchor: kics-2025
     abstract: >-
@@ -38,11 +38,12 @@ papers:
   - status: Under review
     tone: amber
     title: The journal version — reproducible, fully open
-    dek: New architecture, Strict protocol, full ablations.
+    dek: New architecture, strict protocol, full ablations.
     venue: IEEE J-BHI · target
     anchor: ieee-j-bhi
     abstract: >-
-      The consolidated account: a faithful reproduction of the baseline, new architecture, with a leakage-safe re-evaluation under subject-level splits and multiple seeds,
+      The consolidated account: a faithful reproduction of the baseline, a new architecture,
+      a leakage-safe re-evaluation under subject-level splits and multiple seeds,
       and an honest diagnostic of what fine-grained stress levels the data can
       and cannot support — written to be reproduced, fully open on release.
     contribution: New architecture, SOTA under new protocol.
@@ -61,13 +62,13 @@ metric:
 keywords: multimodal video · reproducibility · temporal modeling
 keywords_next: "next: VLM / MLLM for affect"
 whats_next: >-
-  Vision-language directions for emotion recognition — the second journal's
+  Vision-language directions for emotion recognition — the second journal paper's
   question, opened after this one ships: can VLM/MLLM representations read
   affect the way contact signals do?
 
 timeline:
   - when: "2026"
-    label: IEEE J-BHI journal version — in writing
+    label: IEEE J-BHI journal version — in preparation
     tone: amber
   - when: "2026"
     label: Remote-PPG reliability audit — folded into the journal
@@ -91,7 +92,7 @@ focus: A reproducible re-evaluation of video-based stress estimation.
 abstract: |
   Reproducing and honestly re-evaluating multimodal stress-task classification
   (CCT-LSTM with EDA augmentation) on UBFC-Phys — the journal version is in
-  writing. Vision-language directions are planned next.
+  preparation. Vision-language directions are planned next.
 tags:
   - affective computing
   - multi-modal DL

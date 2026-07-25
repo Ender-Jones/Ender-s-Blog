@@ -8,8 +8,9 @@ hero:
   kicker: Deep Learning / Affective Computing — Tokyo / Chiba
   claim: Teaching machines how a body feels
   body: >-
-    Can a camera tell how stressed you are? A worklog, a shelf
-    of writing, and proof that I am still working.
+    Can a camera tell how stressed you are? That question is my research
+    in AI and deep learning; this blog is its trail — a worklog, a shelf
+    of writing, proof that I am still working.
 
 # Subject readout 卡(主页右上): 点点引导行 + 带脉冲点的 status 行.
 readout:
