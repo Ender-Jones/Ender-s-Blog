@@ -1,4 +1,13 @@
 # Behavioral guidelines
+## 0. Align Before Acting
+Think and talk in Chinese!
+**Default: propose → confirm → execute. Act without asking only when certain.**
+
+- Before any non-trivial action (editing files, restructuring, deleting, changing scope), state what you intend to do and get the user's OK first.
+- "Certain" = exactly what was just agreed, or a trivially reversible step inside the agreed scope. When in doubt, you are not certain — ask.
+- Once a plan is agreed, execute it end-to-end without re-asking at each step; re-align only when something unexpected surfaces or scope shifts.
+- Read-only actions (reading, searching, non-mutating commands) never need asking.
+
 ## 1. Think Before Coding
 
 **Don't assume. Don't hide confusion. Surface tradeoffs.**
@@ -55,22 +64,32 @@ For multi-step tasks, state a brief plan:
 
 Strong success criteria let you loop independently. Weak criteria ("make it work") require constant clarification.
 
+## 5. Settled Disagreements — the DECISIONS.md Ledger
 
-## 5. 已定论的分歧 —— 必须记录在案
+Ledger: `DECISIONS.md` at repo root (create on first entry). Cold file — read it only at the trigger points below, never routinely.
 
-**定义**:
-- Claude 判定"**这是很严重/很大的问题**",但经与用户认真讨论后**被用户说服**、或**自己意识到先前判断有误** → **必须记录**。
-- **反向同样必须记录**:用户原本的判断,被 Claude 说服/纠正。
+**What goes in**: disagreements that changed someone's mind after real discussion — Claude flagged a "serious problem" but was persuaded or proven wrong on verification, or the user's original position was corrected by Claude. Unresolved issues go to TODO.md, not here. Standing hard rules stay in CLAUDE.md.
 
-**为什么**:否则同一个分歧会被反复"重新发现",双方每次都要再惊吓一次、再讨论一遍。
+**Why**: otherwise the same disagreement gets "rediscovered" and re-argued from scratch, with a fresh scare each time.
 
-**怎么做**:
-1. 发现"新问题"时:**先查已定论清单** → 再**评估严重性**(硬伤?措辞?已知?)→ 最后才打断用户,并给出严重性判断,不制造恐慌。
-2. 一场分歧收敛后,**立刻回写一条**:`[方向标记] 原主张 → 最终结论 → 依据`。
-3. 方向标记:`[U→C]` 用户说服 Claude · `[C→U]` Claude 说服用户 · `[核实纠正]` 回原始材料/代码核实后纠正。
-4. **未解决的问题不进本清单**(那是 TODO)。
+**Protocol**:
+1. **Before raising any "serious problem"**: check the ledger first → assess severity (hard defect? wording? already known?) → only then interrupt the user, stating severity calmly. Never alarm first.
+2. **On a hit**: follow the entry and cite it ("per D-001"). **Do not relitigate.** Reopening requires the entry ID + new evidence unavailable in the original discussion. No new evidence — don't bring it up.
+3. **When a disagreement settles**: immediately append `ID · date · [tag] · status` + original claim → final conclusion → evidence (one verifiable sentence).
+4. Tags: `[U→C]` user persuaded Claude · `[C→U]` Claude persuaded user · `[verified]` settled by checking sources/code · `[migrated]` imported pre-existing conclusion.
+5. Overturning = append a new entry and mark the old one "superseded by D-xxx". **Never delete or rewrite old entries** — the audit trail is the point.
 
-## 6. Commit messages: English
+## 6. External Working Memory — One Queue, TODO.md
+
+`TODO.md` at repo root = the user's external working memory (ADHD: untracked ideas pile up into overload and paralysis; keep the user facing 1-2 items). Create on first use. Mechanics — sort order, trim rules, markers — live in its header; read them whenever you touch the file.
+
+1. **Capture, don't derail.** User drops a new idea/task mid-work → append it verbatim to Inbox (one dated line), reply "captured", continue the current task. No analysis or resorting on the spot unless told "handle it now". Several items in one message → capture all. File unreachable → put the line in your reply; never drop a capture.
+2. **WIP ≤ 2.** Now holds at most 2 items; a third only swaps in — ask "which one does it replace?". Never start Inbox/Next items on your own.
+3. **Triage only at breakpoints** — task done / blocked / user asks; never mid-execution. Rewrite Inbox items into concrete next actions; sort into Now / Next / Later / delete using the header's default order. Ordering is a draft, not a commitment.
+4. **Read on start, write on stop.** Session start: if TODO.md exists, read it, report one line "Now: X; stopped at: Y". Task end or long pause: update the Now item (progress, exact next action, dead ends ruled out), bump `_最后更新:_`.
+5. **One list.** New items go only to TODO.md — never open a side list. User juggling 3+ topics → say so, steer back to the Now item.
+
+## 7. Commit messages: English
 
 Commit messages go in English from 2026-07-12 onward (Ender's call). Keep them reasonably
 concise — this is not the place to port the old Chinese decision-log detail verbatim; that
@@ -190,6 +209,13 @@ site-wide copy sweep retired the "notebook" framing. Nothing on the site is know
    only public IOU on the site). Two rounds of scouting are already done; read Claude's memory
    `adhd-essay-scout` before starting.
 
+**Engineering**
+3. RSS feed — Ender wants it considered (2026-07-23). This reopens a V2-era call: the RSS link
+   was pulled from the footer in 2026-04 and no feed has shipped since (the "no site search"
+   half of that old rule still stands). Decide before building: posts only or worklog too, full
+   text or excerpt, one mixed feed vs `/rss.xml` + `/zh/rss.xml`. `@astrojs/rss` is the tool,
+   not currently installed.
+
 **Standing red line**: no public résumé/CV download on the site, no photos of the author beyond
 the avatar, and every outbound link passes a privacy check before it ships.
 
@@ -204,7 +230,7 @@ the professor; Claude raised the mismatch twice and it is Ender's call. Full lis
 Claude's memory `content-refresh-2026-07` / `research-state`.
 
 **Low priority**
-3. Pass over on a real mobile device; photography section design; expand `quotes.yml`;
+4. Pass over on a real mobile device; photography section design; expand `quotes.yml`;
    the 10-day range heading in `2026-04` has never rendered (split the heading vs extend the
    parser — Ender's call, and legacy files are never rewritten).
 
