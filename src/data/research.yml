@@ -15,7 +15,7 @@ papers:
     title: EDA-augmented CCT-LSTM for stress-task classification
     dek: "The first public stop on this line — contact signals join the video."
     venue: KICS · short paper
-    anchor: kics-2025
+    anchor: kics-2026
     abstract: >-
       Reproduces CCT-LSTM for stress-task classification on UBFC-Phys and augments
       it with wrist-worn EDA under a subject-level protocol. Preliminary by design —
@@ -73,15 +73,23 @@ timeline:
   - when: "2026"
     label: Remote-PPG reliability audit — folded into the journal
     tone: blue
-  - when: "2025"
+  - when: "2026"
     label: KICS short paper — EDA-augmented CCT-LSTM published
     tone: pink
   - when: "2025"
     label: PhD course started — informatics, deep learning for affect
     tone: gray
   # 红线(2026-07-11): 时间线只挂经过隐私复核的外链, 新条目默认不带 link.
+  # tone 用 gray 不用 pink: pink 是这条压力线的已发表论文色, 而这份是另一条线的
+  # 国内研究会报告(非查读) — 归到学历那一档做背景, 既不夸大也不抢主线的色.
+  - when: "2024"
+    label: IEICE technical report — phishing detection in DNS graphs, first author
+    tone: gray
   - when: "2023"
     label: M.S. — graph mining for phishing detection, then the turn to affect
+    tone: gray
+  - when: "2022"
+    label: Data-utilization award — university data-science competition
     tone: gray
   - when: "2019"
     label: B.S., informatics — Tokyo/Chiba

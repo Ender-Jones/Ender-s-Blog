@@ -14,7 +14,7 @@ papers:
     title: EDA-augmented CCT-LSTM for stress-task classification
     dek: "这条线公开的第一站 — 接触信号加入视频."
     venue: KICS · 短文
-    anchor: kics-2025
+    anchor: kics-2026
     abstract: >-
       在 UBFC-Phys 上复现 CCT-LSTM 的压力任务分类, 并在受试者级协议下引入腕戴
       EDA 做增强. 定位就是 preliminary — 期刊版会扩展并重新评估它.
@@ -65,15 +65,22 @@ timeline:
   - when: "2026"
     label: rPPG 可靠性审计 — 并入期刊版
     tone: blue
-  - when: "2025"
+  - when: "2026"
     label: KICS 短文 — EDA 增强的 CCT-LSTM 发表
     tone: pink
   - when: "2025"
     label: 博士入学 — 信息学, 深度学习 / 情感计算方向
     tone: gray
   # 红线同 research.yml: 时间线只挂经过隐私复核的外链
+  # tone 同 research.yml: gray 不用 pink(理由见 EN 文件的注释)
+  - when: "2024"
+    label: IEICE 技术报告 — DNS 图上的钓鱼网站检测, 第一作者
+    tone: gray
   - when: "2023"
     label: 硕士 — 图挖掘做钓鱼网站检测, 而后转向情感计算
+    tone: gray
+  - when: "2022"
+    label: 数据活用奖 — 校内数据科学竞赛
     tone: gray
   - when: "2019"
     label: 学士, 信息学 — 东京/千叶
