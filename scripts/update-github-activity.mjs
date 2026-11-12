@@ -5,7 +5,9 @@ import process from 'node:process';
 
 const root = process.cwd();
 const login = process.env.GITHUB_LOGIN ?? 'Ender-Jones';
-const weeks = Number(process.env.ACTIVITY_WEEKS ?? 12);
+// 窗口必须盖住墙的网格: CommitWall.astro 画 DAYS = 182(26 周). 抓少了, 网格左侧就是假空白
+// (2026-11-12 前默认 12 周 — 左 14 周恒为 0).
+const weeks = Number(process.env.ACTIVITY_WEEKS ?? 26);
 const now = new Date();
 const { start, end, dayCount } = getAlignedWindow(weeks, now);
 
