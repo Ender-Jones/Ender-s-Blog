@@ -1,14 +1,12 @@
 ---
 // About 页共享骨架: /about/(en) 与 /zh/about/(zh) 都渲染它, 数据与少量可译串由路由喂.
-// 结构: 自述开场 → blog 的三重身份 → ADHD 系统短节 → Now → 联系 → Colophon.
+// 结构: 自述开场 → blog 的三重身份 → Now → 联系 → Colophon.
 // mono 大写标签(kicker/THIS BLOG THREE WAYS/NOW/COLOPHON/点行 key)是站点 chrome, 两个语言都保持英文;
 // 成句内容全部来自 about.yml / about.zh.yml(镜像对, 结构必须一致 — validate 的 MIRROR_PAIRS 盯着).
-// Now 行复用 home.yml 的 status 与 worklog 的 NOW 句(两处按设计保持英文 — 活体信号是给全世界看的).
-import { getCollection } from 'astro:content';
+// Now 卡的 status 复用 home.yml(按设计保持英文 — 活体信号是给全世界看的).
 import BaseLayout from '../layout/BaseLayout.astro';
 import RouteHint from '../home/RouteHint.astro';
 import { home, site, getSocialLinks, type AboutData } from '../../lib/data';
-import { getNowLine, getWorklogDays } from '../../lib/worklogDays';
 
 interface Props {
   data: AboutData;
@@ -19,8 +17,6 @@ interface Props {
 const { data, lang, langAlt, t } = Astro.props;
 
 const socials = getSocialLinks();
-const worklogs = await getCollection('worklogs');
-const nowLine = getNowLine(worklogs, getWorklogDays(worklogs))?.text;
 
 const nowRows = [
   { key: 'base', value: site.location },
@@ -64,13 +60,7 @@ const nowRows = [
       </div>
     </section>
 
-    <section class="system reveal" style="--reveal-i: 2;">
-      <h2>{data.system.title}</h2>
-      <p class="sys-body">{data.system.body}</p>
-      <a class="ej-link sys-link" href={data.system.link} data-route={`→ ${data.system.link}`}>{data.system.link_label}</a>
-    </section>
-
-    <section class="now reveal" style="--reveal-i: 3;">
+    <section class="now reveal" style="--reveal-i: 2;">
       <div class="ej-card now-card">
         <div class="now-head">
           <span class="nb-label">NOW</span>
@@ -85,16 +75,10 @@ const nowRows = [
             </span>
           ))}
         </div>
-        {nowLine && (
-          <a class="now-line" href="/worklog/" data-route="→ /worklog/">
-            <span class="now-chip">NOW</span>
-            <span class="now-text">{nowLine}</span>
-          </a>
-        )}
       </div>
     </section>
 
-    <section class="contact reveal" style="--reveal-i: 4;">
+    <section class="contact reveal" style="--reveal-i: 3;">
       <h2>{t.reach}</h2>
       <div class="c-rows">
         {socials.map((s) => (
@@ -107,7 +91,7 @@ const nowRows = [
       </div>
     </section>
 
-    <section class="colophon reveal" style="--reveal-i: 5;">
+    <section class="colophon reveal" style="--reveal-i: 4;">
       <span class="col-label">COLOPHON</span>
       {data.colophon.map((line) => (
         <p class="col-line">{line}</p>
@@ -208,26 +192,12 @@ const nowRows = [
   }
   .ej-dotrow:hover .nb-val { color: #fff; }
 
-  .system {
-    padding: clamp(44px, 6vh, 60px) 0 0;
-    max-width: 640px;
-  }
   h2 {
     margin: 0;
     color: var(--ej-text);
     font-family: var(--ej-serif);
     font-size: 26px;
     font-weight: var(--ej-fw-body);
-  }
-  .sys-body {
-    margin: 14px 0 0;
-    color: var(--ej-text-3);
-    font-size: var(--ej-fs-body);
-    line-height: var(--ej-lh-read);
-    text-wrap: pretty;
-  }
-  .sys-link {
-    margin-top: 14px;
   }
 
   .now-head {
@@ -253,43 +223,6 @@ const nowRows = [
       0 0 9px rgba(255, 122, 192, 0.8),
       0 0 20px rgba(255, 122, 192, 0.3);
     animation: ej-pulse 3s ease-in-out infinite;
-  }
-  .now-line {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-top: 12px;
-    padding: 9px 12px;
-    border-radius: 8px;
-    text-decoration: none;
-    border: 1px solid rgba(255, 255, 255, 0.06);
-    background: rgba(255, 255, 255, 0.008);
-    transition: all 120ms var(--ej-ease);
-  }
-  .now-line:hover {
-    border-color: rgba(255, 255, 255, 0.12);
-    background: rgba(255, 255, 255, 0.02);
-  }
-  .now-chip {
-    flex-shrink: 0;
-    padding: 2px 8px;
-    border: 1px solid rgba(255, 122, 192, 0.4);
-    border-radius: 4px;
-    color: var(--ej-pink-2);
-    font-family: var(--ej-mono);
-    font-size: var(--ej-fs-micro);
-    font-weight: var(--ej-fw-medium);
-    letter-spacing: var(--ej-track-caps);
-  }
-  .now-text {
-    flex: 1;
-    min-width: 0;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    color: var(--ej-text-3);
-    font-family: var(--ej-mono);
-    font-size: var(--ej-fs-small);
   }
 
   .contact {

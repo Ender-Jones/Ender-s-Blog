@@ -20,23 +20,12 @@ essay_link:
 
 # 站点的三重身份(dotted rows)
 notebook:
-  - key: 研究日志
-    value: 方法, 指标, 研究情况
+  - key: 研究
+    value: 论文, 方法, 各自走到哪一步
   - key: 个人博客
     value: 散文和诗之类的拙作, 收着不让忘掉
   - key: 努力的证明
-    value: 一天一行, 说明工作还在继续
-
-# ADHD 方法论短节(将来独立成文, 这里只带过)
-system:
-  title: 一行字, 对抗遗忘
-  body: >-
-    写 worklog, 是因为我的工作记忆装不下完整的一天. 记录的时候只写一行,
-    每天结束的时候有个小小的仪式来总结当天工作, git 是整套系统的脊柱: done 比 todo 值钱,
-    放弃一个任务是决策而不会让我有负罪感, 空白的日子不欠任何人任何东西.
-    关于这套系统会有一篇更长的文章; 在那之前, worklog 本身就是展示.
-  link_label: 看它运转 →
-  link: /worklog/
+    value: 一面提交墙, 有提交的日子就亮一格
 
 colophon:
   - "Astro · Cloudflare Pages · 字体: Source Serif Pro, Noto Sans, 思源黑体(Noto Sans SC)与 Fira Code"

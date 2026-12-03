@@ -4,6 +4,15 @@
 > 分工: 本文管 **md 文件里写什么、怎么被解析渲染**; CONSOLE.md 管录入台怎么把一天编成 md.
 > 最后校准: 2026-07-22(逐条对照 `worklogDays.ts` / `parseWorklog.ts` / `validate-content.mjs` 实测).
 
+## 当前状态: 不公开(2026-12-03 起)
+
+worklog 暂时不在站点上. 页面源文件在 `src/pages/_worklog/`(Astro 不给下划线目录生成路由),
+`/worklog/*` 由 `public/_redirects` 302 到 `/research/`. 月文件、解析器、渲染组件、录入台都原样保留.
+下面的语法和解析规则照旧有效; 「渲染链路」一节描述的是**恢复公开之后**的样子.
+
+恢复公开 = revert 那个把它撤下的 commit(目录改回 `worklog/`, 删 `_redirects` 两行, 导航、主页、About、
+研究页、文章列表页的入口和文案一起回来, `verify-build.mjs` 的路由检查改回). 不设日期.
+
 ## 本源与分工
 
 - **git 里的 markdown 是唯一本源**. console 的 D1 只是当日工作区; 站点只从 md 构建.

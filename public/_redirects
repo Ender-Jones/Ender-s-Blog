@@ -1,0 +1,3 @@
+# worklog 暂不公开(docs/WORKLOG.md「当前状态」): 旧地址转到研究页. 302 = 临时, 恢复公开时删掉.
+/worklog /research/ 302
+/worklog/* /research/ 302

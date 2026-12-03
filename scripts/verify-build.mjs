@@ -21,6 +21,7 @@ const REQUIRED_FILES = [
   'sitemap-index.xml',
   'sitemap-0.xml',
   '_headers',
+  '_redirects',
   'googleea7f91fa26471a51.html',
 ];
 for (const file of REQUIRED_FILES) {
@@ -29,12 +30,12 @@ for (const file of REQUIRED_FILES) {
 
 const ROUTES = [
   'posts/',
-  'worklog/',
-  'worklog/archive/',
   'console/',
   'research/',
   'about/',
 ];
+// worklog 暂不公开(docs/WORKLOG.md「当前状态」): 路由不该出现
+if (existsSync(join(DIST, 'worklog'))) fail('/worklog/ must not be generated while it is off the public site');
 const posts = listMarkdownFiles(join(ROOT, 'src/content/posts'));
 const tagSlugs = new Set();
 for (const file of posts) {

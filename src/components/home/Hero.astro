@@ -1,21 +1,22 @@
 ---
 // §1 Hero: 左侧 claim + CTA, 右侧 Subject readout 卡(活 JST 时钟 + 状态脉冲).
-// zh 主页传 hero(zh.yml)/claimEm/t/researchHref; readout 卡与 synced 行是 mono chrome, 两语共用英文.
-import { getCollection } from 'astro:content';
+// zh 主页传 hero(zh.yml)/claimEm/t/researchHref/aboutHref; readout 卡与 synced 行是 mono chrome, 两语共用英文.
 import { home } from '../../lib/data';
-import { getCurrentThread } from '../../lib/parseWorklog';
+import activity from '../../data/github-activity.json';
 
 interface Props {
   hero?: { kicker: string; claim: string; body: string };
   claimEm?: string;
   researchHref?: string;
+  aboutHref?: string;
   t?: { research: string; reach: string };
 }
 const {
   hero = home.hero,
   claimEm,
   researchHref = '/research/',
-  t = { research: 'research & cv →', reach: 'reach me' },
+  aboutHref = '/about/',
+  t = { research: 'research →', reach: 'reach me' },
 } = Astro.props;
 
 const claim = hero.claim;
@@ -23,12 +24,13 @@ const words = claim.split(' ');
 const claimTail = claimEm && claim.endsWith(claimEm) ? claimEm : words[words.length - 1];
 const claimHead = claim.slice(0, claim.length - claimTail.length);
 
-const worklogs = await getCollection('worklogs');
-const thread = getCurrentThread(worklogs);
-const syncedAt = 'updatedAt' in thread && thread.updatedAt ? thread.updatedAt : undefined;
-const synced = syncedAt
-  ? syncedAt.toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' })
-  : undefined;
+// synced = commit 墙数据的抓取日, 每次构建自动刷新
+const synced = new Date(activity.generatedAt).toLocaleDateString('en-US', {
+  month: 'short',
+  day: '2-digit',
+  year: 'numeric',
+  timeZone: 'Asia/Tokyo',
+});
 ---
 
 <section class="reveal" style="--reveal-i: 0;" data-screen="hero">
@@ -40,7 +42,7 @@ const synced = syncedAt
       </h1>
       <p class="body">{hero.body}</p>
       <div class="ctas">
-        <a class="cta-primary" href={researchHref} data-route={`→ ${researchHref} — publications & cv`}>{t.research}</a>
+        <a class="cta-primary" href={researchHref} data-route={`→ ${researchHref} — papers & timeline`}>{t.research}</a>
         <a class="ej-pill" href="mailto:enderjones1872@gmail.com" data-route="✉ enderjones1872@gmail.com">{t.reach}</a>
       </div>
     </div>
@@ -82,9 +84,9 @@ const synced = syncedAt
         </span>
       </div>
 
-      <a class="card-foot" href="/worklog/" data-route="→ /worklog/ — the full log">
-        {synced && <span class="synced">synced {synced}</span>}
-        <span class="foot-link">worklog →</span>
+      <a class="card-foot" href={aboutHref} data-route={`→ ${aboutHref}`}>
+        <span class="synced">synced {synced}</span>
+        <span class="foot-link">about →</span>
       </a>
     </aside>
   </div>

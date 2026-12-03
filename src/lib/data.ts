@@ -90,7 +90,6 @@ export type AboutData = {
   paras: string[];
   essay_link: { label: string; href: string };
   notebook: { key: string; value: string }[];
-  system: { title: string; body: string; link_label: string; link: string };
   colophon: string[];
 };
 

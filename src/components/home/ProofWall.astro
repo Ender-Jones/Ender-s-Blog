@@ -1,18 +1,7 @@
 ---
-// §4 Proof of work: 26 周墙(任何 push = 粉色梯度, 今天 = 琥珀框, 空白中性) + NOW 线.
+// §4 Proof of work: 26 周墙(任何 push = 粉色梯度, 今天 = 琥珀框, 空白中性).
 // 数据: src/data/github-activity.json(构建期快照; 刷新 → npm run activity:cache).
-import { getCollection } from 'astro:content';
 import CommitWall from '../ui/CommitWall.astro';
-import { getNowLine, getWorklogDays } from '../../lib/worklogDays';
-
-const worklogs = await getCollection('worklogs');
-const nowLine = getNowLine(worklogs, getWorklogDays(worklogs));
-const now = nowLine
-  ? {
-      summary: nowLine.text,
-      upd: nowLine.date.toLocaleDateString('en-US', { month: 'short', day: '2-digit', timeZone: 'UTC' }),
-    }
-  : undefined;
 ---
 
 <section class="reveal" style="--reveal-i: 3;" data-screen="proof">
@@ -21,12 +10,11 @@ const now = nowLine
       <div class="head">
         <span class="label">Proof of work — 26 weeks</span>
         <span class="links">
-          <a class="ej-pill" style="--btn-fill: var(--ej-amber);" href="/worklog/" data-route="→ /worklog/ — the full log">worklog</a>
           <a class="ej-pill" style="--btn-fill: var(--ej-blue);" href="https://github.com/Ender-Jones" target="_blank" rel="noopener" data-route="↗ github.com/Ender-Jones">GitHub</a>
         </span>
       </div>
 
-      <a class="wall" href="/worklog/" data-route="→ /worklog/ — the full log">
+      <a class="wall" href="https://github.com/Ender-Jones" target="_blank" rel="noopener" data-route="↗ github.com/Ender-Jones">
         <span class="wall-flex">
           <CommitWall cell={17} />
           <span class="side">
@@ -46,14 +34,6 @@ const now = nowLine
           </span>
         </span>
       </a>
-
-      {now && (
-        <a class="now" href="/worklog/#resume-here" data-route="→ /worklog/#resume-here">
-          <span class="now-chip">NOW</span>
-          <span class="now-text">{now.summary}</span>
-          <span class="now-upd">upd {now.upd}</span>
-        </a>
-      )}
     </div>
   </div>
 </section>
@@ -146,69 +126,5 @@ const now = nowLine
     border: 1px solid rgba(245, 158, 11, 0.85);
     box-shadow: 0 0 6px rgba(245, 158, 11, 0.35);
     background: transparent;
-  }
-
-  .now {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin: 14px 0 0;
-    padding: 9px 12px;
-    border-radius: 8px;
-    text-decoration: none;
-    border: 1px solid rgba(255, 255, 255, 0.06);
-    background: rgba(255, 255, 255, 0.008);
-    transition: all 120ms var(--ej-ease);
-  }
-  .now:hover {
-    border-color: rgba(255, 255, 255, 0.12);
-    background: rgba(255, 255, 255, 0.02);
-  }
-  .now-chip {
-    flex-shrink: 0;
-    padding: 2px 8px;
-    border: 1px solid rgba(255, 122, 192, 0.4);
-    border-radius: 4px;
-    color: var(--ej-pink-2);
-    font-family: var(--ej-mono);
-    font-size: var(--ej-fs-micro);
-    font-weight: var(--ej-fw-medium);
-    letter-spacing: var(--ej-track-caps);
-  }
-  .now-text {
-    flex: 1;
-    min-width: 0;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    color: var(--ej-text-3);
-    font-family: var(--ej-mono);
-    font-size: var(--ej-fs-small);
-    transition: color 120ms ease;
-  }
-  .now:hover .now-text {
-    color: #e8e8ea;
-  }
-  .now-upd {
-    flex-shrink: 0;
-    color: var(--ej-mut-2);
-    font-family: var(--ej-mono);
-    font-size: var(--ej-fs-meta);
-    font-weight: var(--ej-fw-medium);
-  }
-  @media (max-width: 560px) {
-    /* NOW 行是活体信号, 手机上别用省略号切公开句: chip+upd 收在第一行,
-       公开句落到整宽第二行完整显示 */
-    .now {
-      flex-wrap: wrap;
-      row-gap: 6px;
-    }
-    .now-text {
-      order: 3;
-      flex-basis: 100%;
-      white-space: normal;
-      overflow: visible;
-      text-overflow: clip;
-    }
   }
 </style>

@@ -3,7 +3,7 @@
 // 结构: thesis → 三站论文卡 → 方法与信号 → 指标 → 时间线 → next.
 // 红线(2026-07-11): 站上不放公开 CV/简历、不放直达本名的外链 — 所以这页没有下载按钮.
 // mono 大写标签(kicker/WHAT'S NEXT/Method & signals)是站点 chrome, 两个语言都保持英文;
-// serif 标题(The line/Timeline)与 worklog 链接文案属内容, 走 t 串翻译.
+// serif 标题(The line/Timeline)属内容, 走 t 串翻译.
 import BaseLayout from '../layout/BaseLayout.astro';
 import RouteHint from '../home/RouteHint.astro';
 import { site, type ResearchData } from '../../lib/data';
@@ -12,7 +12,7 @@ interface Props {
   data: ResearchData;
   lang: 'en' | 'zh';
   langAlt: string;
-  t: { line: string; timeline: string; worklog: string };
+  t: { line: string; timeline: string };
 }
 const { data, lang, langAlt, t } = Astro.props;
 
@@ -104,7 +104,6 @@ const signalRows = [
       <div class="ej-card next-card">
         <span class="next-label">WHAT'S NEXT</span>
         <p class="next-text">{data.whats_next}</p>
-        <a class="ej-link next-link" href="/worklog/" data-route="→ /worklog/ — the day-by-day version of this page">{t.worklog}</a>
       </div>
     </section>
   </main>
@@ -407,9 +406,6 @@ const signalRows = [
     font-size: var(--ej-fs-ui);
     line-height: var(--ej-lh-loose);
     text-wrap: pretty;
-  }
-  .next-link {
-    justify-self: start;
   }
 
   @media (max-width: 980px) {

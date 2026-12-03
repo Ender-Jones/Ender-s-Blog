@@ -14,17 +14,15 @@ const isActive = (href: string) => path === href || path.startsWith(href);
 const curLang = lang ?? (path === '/zh/' || path.startsWith('/zh/') ? 'zh' : 'en');
 const isZh = curLang === 'zh';
 // nav 链接语言感知(2026-07-23): zh 页面上指向 zh 对应页, 不把中文读者弹回英文区;
-// worklog 没有中文版(日志跟着工作走), 两语都指 /worklog/. 链接文字是 chrome, 保持英文.
+// 链接文字是 chrome, 保持英文. worklog 暂不公开, 两组里都没有它(docs/WORKLOG.md「当前状态」).
 const links = isZh
   ? [
       { label: 'Writing', href: '/zh/writing/', route: '→ /zh/writing/', tone: 'pink' },
-      { label: 'Worklog', href: '/worklog/', route: '→ /worklog/', tone: 'amber' },
       { label: 'Research', href: '/zh/research/', route: '→ /zh/research/', tone: 'blue' },
       { label: 'About', href: '/zh/about/', route: '→ /zh/about/', tone: 'pink' },
     ]
   : [
       { label: 'Writing', href: '/posts/', route: '→ /posts/', tone: 'pink' },
-      { label: 'Worklog', href: '/worklog/', route: '→ /worklog/', tone: 'amber' },
       { label: 'Research', href: '/research/', route: '→ /research/', tone: 'blue' },
       { label: 'About', href: '/about/', route: '→ /about/', tone: 'pink' },
     ];

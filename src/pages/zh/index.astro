@@ -1,7 +1,7 @@
 ---
 // /zh/ 中文主页: 镜像 / 的全部区块(2026-07-23 升级 — 此前是文章列表, 列表已搬 /zh/writing/).
 // 数据: hero/splash 来自 zh.yml, 研究面板喂 research.zh.yml, 文章区列 zh 文章;
-// readout 卡/LIVE 条/commit 墙/NOW 行是 mono chrome, 按既定规则保持英文, 组件直接共用.
+// readout 卡/LIVE 条/commit 墙是 mono chrome, 按既定规则保持英文, 组件直接共用.
 // 语言开关对位: /zh/ ↔ /(主页对主页).
 import BaseLayout from '../../components/layout/BaseLayout.astro';
 import Splash from '../../components/home/Splash.astro';
@@ -19,7 +19,7 @@ import { zh, researchZh } from '../../lib/data';
   <Splash greeting={zh.splash.greeting} claim={zh.hero.claim} claimEm={zh.hero.claim_em} hint="English — 右上角 EN 切换" />
   <RouteHint />
   <main>
-    <Hero hero={zh.hero} claimEm={zh.hero.claim_em} researchHref="/zh/research/" t={{ research: '研究与 CV →', reach: '联系我' }} />
+    <Hero hero={zh.hero} claimEm={zh.hero.claim_em} researchHref="/zh/research/" aboutHref="/zh/about/" t={{ research: '研究 →', reach: '联系我' }} />
     <div class="reveal" style="--reveal-i: 0;">
       <LiveStrip />
     </div>
