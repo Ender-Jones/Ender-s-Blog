@@ -23,8 +23,11 @@ const newestId = byDateDesc[0]?.id;
 
 const fmtDate = (d: Date) =>
   d.toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' });
+// 中文没有空格, 按字数算(与 /zh/writing/ 同一算法)
 const minutes = (body: string | undefined) =>
-  Math.max(1, Math.ceil((body ?? '').split(/\s+/).filter(Boolean).length / 200));
+  lang === 'zh'
+    ? Math.max(1, Math.ceil((body ?? '').replace(/\s/g, '').length / 400))
+    : Math.max(1, Math.ceil((body ?? '').split(/\s+/).filter(Boolean).length / 200));
 const toneOf = (kind: string) => (kind === 'poem' || kind === 'essay' ? 'pink' : 'blue');
 const kindLabel = (kind: string) =>
   kind === 'research-note' ? 'note' : kind === 'field-report' ? 'field' : kind;

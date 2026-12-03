@@ -28,7 +28,11 @@ const older = idx < posts.length - 1 ? posts[idx + 1] : undefined;
 
 const fmtDate = (d: Date) =>
   d.toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' });
-const minutes = Math.max(1, Math.ceil((post.body ?? '').split(/\s+/).filter(Boolean).length / 200));
+// 中文没有空格, 按字数算(与 /zh/writing/ 同一算法)
+const minutes =
+  post.data.language === 'zh'
+    ? Math.max(1, Math.ceil((post.body ?? '').replace(/\s/g, '').length / 400))
+    : Math.max(1, Math.ceil((post.body ?? '').split(/\s+/).filter(Boolean).length / 200));
 const toneOf = (kind: string) => (kind === 'poem' || kind === 'essay' ? 'pink' : 'blue');
 const tone = toneOf(post.data.kind);
 const kindChip = post.data.kind.replace(/-/g, ' ');

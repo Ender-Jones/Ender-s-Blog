@@ -1,7 +1,7 @@
 # Research 数据入口 — 主页面板和 /research/ 页都从这里读.
 # tone 决定状态点/悬停条的颜色: pink=published · blue=signal/audit · amber=in writing.
 # ⚠ 数字纪律: J-BHI 见刊前不放任何未发表数字; KICS 的旧数字也不复述(对外口径: preliminary).
-# links 里没有的键就不渲染; timeline 学历节点照模板取消注释即可.
+# links 里没有的键就不渲染; code 链到 GitHub 主页, 不直达仓库; timeline 学历节点照模板取消注释即可.
 
 subtitle: one line, three papers
 protocol: UBFC-PHYS · TSST-INSPIRED
@@ -22,32 +22,35 @@ papers:
       the journal version extends and re-evaluates it.
     contribution: Designed the fusion setup and the subject-level evaluation protocol; ran all experiments.
     links: {}
-  - status: Absorbed
+  - status: Presented
     tone: blue
     title: A reliability audit of remote-PPG under social stress
     dek: "Why contact signals stay: rPPG degrades exactly when stress happens."
-    venue: audit → journal, §motivation
+    venue: ISPACS 2026 · oral
     anchor: ispacs-2026
     abstract: >-
-      Audits how remote photoplethysmography behaves when the subject is actually
-      stressed — motion, expression, and autonomic load degrade the signal precisely
-      in the moments that matter. The audit outlived its venue: it now motivates
-      the journal version.
-    contribution: Built the audit pipeline and the motion-artifact analysis.
+      Takes fifteen off-the-shelf remote-PPG methods, classical and deep, and runs
+      them without retraining on people at rest, giving a speech, and doing mental
+      arithmetic. Heart-rate error grows under stress, the classical methods hold up
+      better than the deep ones, and heart-rate variability is not recovered.
+      Accepted in August 2026, presented that October.
+    contribution: Built the audit pipeline; ran and compared all fifteen methods.
     links: {}
   - status: Under review
     tone: amber
     title: The journal version — reproducible, fully open
     dek: New architecture, strict protocol, full ablations.
-    venue: IEEE J-BHI · target
+    venue: IEEE J-BHI · submitted Aug 2026
     anchor: ieee-j-bhi
     abstract: >-
       The consolidated account: a faithful reproduction of the baseline, a new architecture,
       a leakage-safe re-evaluation under subject-level splits and multiple seeds,
       and an honest diagnostic of what fine-grained stress levels the data can
-      and cannot support — written to be reproduced, fully open on release.
-    contribution: New architecture, SOTA under new protocol.
-    links: {}
+      and cannot support — written to be reproduced, with code, configurations
+      and evaluation protocol already public.
+    contribution: New architecture; outperforms the re-run baseline under the same subject-level protocol.
+    links:
+      code: https://github.com/Ender-Jones
 
 metric:
   label: Protocol
@@ -60,18 +63,23 @@ metric:
     the protocol is the promise.
 
 keywords: multimodal video · reproducibility · temporal modeling
-keywords_next: "next: VLM / MLLM for affect"
+keywords_next: "in design: VLM / MLLM for affect"
 whats_next: >-
-  Vision-language directions for emotion recognition — the second journal paper's
-  question, opened after this one ships: can VLM/MLLM representations read
-  affect the way contact signals do?
+  Contact signals earn their place, but outside a lab there is usually only a camera.
+  So the second journal paper, in design now, asks: can a multimodal large language
+  model watch someone on video, judge how stressed they are, and say what it based
+  that on? One decision is already made. The design will not lean on heart-rate
+  variability measured by camera, because my own audit could not recover it.
 
 timeline:
   - when: "2026"
-    label: IEEE J-BHI journal version — in preparation
+    label: Multimodal LLMs for stress — in design
     tone: amber
   - when: "2026"
-    label: Remote-PPG reliability audit — folded into the journal
+    label: IEEE J-BHI journal version — under review, code public
+    tone: amber
+  - when: "2026"
+    label: Remote-PPG reliability audit — presented at ISPACS, oral
     tone: blue
   - when: "2026"
     label: KICS short paper — EDA-augmented CCT-LSTM published
@@ -99,12 +107,12 @@ timeline:
 focus: A reproducible re-evaluation of video-based stress estimation.
 abstract: |
   Reproducing and honestly re-evaluating multimodal stress-task classification
-  (CCT-LSTM with EDA augmentation) on UBFC-Phys — the journal version is in
-  preparation. Vision-language directions are planned next.
+  (CCT-LSTM with EDA augmentation) on UBFC-Phys — the journal version is under
+  review and its code is public. The next line, on multimodal LLMs, is in design.
 tags:
   - affective computing
   - multi-modal DL
   - reproducibility
   - stress detection
   - VLM/LLM
-updated: 2026-07-22
+updated: 2026-12-03
