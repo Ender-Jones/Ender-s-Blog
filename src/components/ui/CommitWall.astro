@@ -111,4 +111,8 @@ const monthLabels = Array.from({ length: Math.ceil(DAYS / 7) }, (_, col) => {
     white-space: nowrap;
     overflow: visible;
   }
+  /* 标签比一格宽: 落在最后一列时向左伸, 否则会撑出横向滚动条 */
+  .month:last-child {
+    justify-self: end;
+  }
 </style>
