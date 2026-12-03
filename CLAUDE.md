@@ -209,13 +209,6 @@ site-wide copy sweep retired the "notebook" framing. Nothing on the site is know
    only public IOU on the site). Two rounds of scouting are already done; read Claude's memory
    `adhd-essay-scout` before starting.
 
-**Engineering**
-3. RSS feed — Ender wants it considered (2026-07-23). This reopens a V2-era call: the RSS link
-   was pulled from the footer in 2026-04 and no feed has shipped since (the "no site search"
-   half of that old rule still stands). Decide before building: posts only or worklog too, full
-   text or excerpt, one mixed feed vs `/rss.xml` + `/zh/rss.xml`. `@astrojs/rss` is the tool,
-   not currently installed.
-
 **Standing red line**: no public résumé/CV download on the site, no photos of the author beyond
 the avatar, and every outbound link passes a privacy check before it ships.
 
@@ -230,7 +223,7 @@ the professor; Claude raised the mismatch twice and it is Ender's call. Full lis
 Claude's memory `content-refresh-2026-07` / `research-state`.
 
 **Low priority**
-4. Pass over on a real mobile device; photography section design; expand `quotes.yml`;
+3. Pass over on a real mobile device; photography section design; expand `quotes.yml`;
    the 10-day range heading in `2026-04` has never rendered (split the heading vs extend the
    parser — Ender's call, and legacy files are never rewritten).
 
